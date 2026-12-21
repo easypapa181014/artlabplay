@@ -54,8 +54,8 @@ function Hero() {
           <span className="c-play">놀이</span>로 전합니다.
         </h1>
         <p className="hero-sub">
-          체험부스·마술공연부터 디자인·홈페이지, 앱·게임 제작까지
-          <br className="pc-only" /> — 아트랩플레이(ART_LAB_PLAY)
+          체험부스·디자인·마술공연까지
+          <br className="pc-only" /> — 현장에 즐거움을 더하는 아트랩플레이(ART_LAB_PLAY)
         </p>
         <div className="hero-cta">
           <a className="btn btn-dark" href="#gallery">
@@ -92,7 +92,6 @@ function Services() {
                 <li key={it.title}>
                   <div className="item-title">
                     <strong>{it.title}</strong>
-                    {it.soon && <span className="badge-soon">준비 중</span>}
                   </div>
                   <p>{it.desc}</p>
                   {it.link && (
@@ -178,7 +177,7 @@ function Contact() {
           <div>
             <p className="kicker">CONTACT</p>
             <h2>함께 만들 일이 있다면</h2>
-            <p className="contact-desc">체험부스·공연 섭외, 디자인·홈페이지, 앱 제작 문의 모두 이메일로 편하게 보내 주세요.</p>
+            <p className="contact-desc">체험부스·공연 섭외, 디자인·홈페이지 문의 모두 이메일로 편하게 보내 주세요.</p>
           </div>
           <div className="mail-box">
             <span className="mail-label">공식 이메일</span>

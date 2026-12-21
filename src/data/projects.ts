@@ -2,7 +2,7 @@
  * 현장 갤러리 데이터
  *
  * 사진을 추가하려면 public/images/gallery/ 에 파일을 넣고 아래 목록에 한 줄 추가하면 됩니다.
- * category: 'art'(체험·공연) | 'lab'(디자인·웹) | 'play'(앱·게임)
+ * category: 'art'(체험부스) | 'lab'(디자인 & 행사 도구) | 'play'(공연 & 이벤트)
  * featured: true 이면 모바일에서 가로 전체 폭으로 크게 보입니다.
  */
 
