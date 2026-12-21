@@ -205,16 +205,11 @@ function PageHero({ s, title, desc }: { s: Service; title: ReactNode; desc: stri
           <a href="#/">홈</a> <span aria-hidden="true">›</span> {s.name}
         </p>
         <div className="page-hero-in">
-          <span className="card-letter big" aria-hidden="true">
-            {s.letter}
-          </span>
-          <div>
-            <p className="page-kicker">
-              {s.name} · {s.sub}
-            </p>
-            <h1>{title}</h1>
-            <p className="page-desc">{desc}</p>
-          </div>
+          <p className="page-kicker">
+            {s.name} · {s.sub}
+          </p>
+          <h1>{title}</h1>
+          <p className="page-desc">{desc}</p>
         </div>
       </div>
     </section>
@@ -493,7 +488,8 @@ function PlayPage() {
       />
       <section className="section-sm">
         <div className="container">
-          {STAGE_PHOTOS.length ? (
+          <ItemCards s={s} />
+          {STAGE_PHOTOS.length > 0 && (
             <div className={`stage n${STAGE_PHOTOS.length}`}>
               {STAGE_PHOTOS.map((p, i) => (
                 <button key={p.src} className="stage-item" onClick={() => setOpen(i)} aria-label={`${p.caption} 크게 보기`}>
@@ -502,18 +498,8 @@ function PlayPage() {
                 </button>
               ))}
             </div>
-          ) : (
-            <div className="stage-banner" aria-hidden="true">
-              <span className="sb-letter">P</span>
-              <span className="sb-text">MAGIC · BALLOON · SHOW</span>
-            </div>
           )}
           {open !== null && <Lightbox photos={STAGE_PHOTOS} index={open} onClose={() => setOpen(null)} onMove={setOpen} />}
-        </div>
-      </section>
-      <section className="section-sm">
-        <div className="container">
-          <ItemCards s={s} />
         </div>
       </section>
       <section className="section tint">
