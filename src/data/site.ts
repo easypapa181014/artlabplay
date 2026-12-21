@@ -65,9 +65,9 @@ export const SERVICES: Service[] = [
     color: '#7C68B8',
     soft: '#F1EEF9',
     items: [
-      { title: '키즈홈 (KidsHome)', desc: '아이 폰을 안전하게 쓰게 해 주는 키즈 런처', soon: true },
-      { title: '방치형 RPG 《말랑 기사단》', desc: '말랑한 기사들을 모으고 키우는 방치형 게임', soon: true },
-      { title: '마술 공연 앱 시리즈', desc: '무대 마술을 위한 공연용 앱 모음', soon: true },
+      { title: '키즈홈 (KidsHome)', desc: '아이 폰을 안전하게 쓰게 해 주는 키즈 런처' },
+      { title: '방치형 RPG 《말랑 기사단》', desc: '말랑한 기사들을 모으고 키우는 방치형 게임' },
+      { title: '마술 공연 앱 시리즈', desc: '무대 마술을 위한 공연용 앱 모음' },
     ],
   },
 ];
