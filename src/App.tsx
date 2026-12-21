@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { CATEGORY_LABEL, GALLERY_PREVIEW, PAINTING_PHOTOS, STAGE_PHOTOS, STAMP_PHOTOS, type Photo } from './data/photos';
+import { CATEGORY_LABEL, GALLERY_PREVIEW, PAINTING_PHOTOS, STAGE_PHOTOS, STAMP_PHOTOS, LAB_WORKS, type Photo, type WorkGroup } from './data/photos';
 import {
   ART_STEPS,
   CONTACT,
@@ -159,6 +159,31 @@ function PhotoGrid({ photos, cols, showTag = false, className = '' }: { photos: 
       </ul>
       {open !== null && <Lightbox photos={photos} index={open} onClose={() => setOpen(null)} onMove={setOpen} />}
     </>
+  );
+}
+
+/** 디자인 작업물: 잘리지 않게 원본 비율 그대로, 클릭하면 크게 보기 */
+function WorksGrid({ group }: { group: WorkGroup }) {
+  const [open, setOpen] = useState<number | null>(null);
+  if (!group.items.length) return null;
+  return (
+    <div className="works-group">
+      <div className="works-head">
+        <h3>{group.title}</h3>
+        <p>{group.desc}</p>
+      </div>
+      <ul className={`works ${group.shape}`}>
+        {group.items.map((w, i) => (
+          <li key={w.src}>
+            <button className="work-item" onClick={() => setOpen(i)} aria-label={`${w.caption} 크게 보기`}>
+              <img src={w.src} alt={w.alt} loading="lazy" />
+            </button>
+            <p className="work-cap">{w.caption}</p>
+          </li>
+        ))}
+      </ul>
+      {open !== null && <Lightbox photos={group.items} index={open} onClose={() => setOpen(null)} onMove={setOpen} />}
+    </div>
   );
 }
 
@@ -458,6 +483,14 @@ function LabPage() {
       <section className="section-sm">
         <div className="container">
           <ItemCards s={s} />
+        </div>
+      </section>
+      <section className="section-sm">
+        <div className="container">
+          <SecHead kicker="PORTFOLIO" title="디자인 작업물" desc="사진을 누르면 크게 볼 수 있어요." />
+          {LAB_WORKS.map((g) => (
+            <WorksGrid key={g.key} group={g} />
+          ))}
         </div>
       </section>
       <section className="section tint">

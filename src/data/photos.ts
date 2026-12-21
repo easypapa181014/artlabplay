@@ -88,3 +88,59 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   lab: 'LAB',
   play: 'PLAY',
 };
+
+/**
+ * LAB 페이지: 디자인 작업물 포트폴리오
+ * 사진은 public/images/lab/ 에 넣고 아래 목록에 한 줄 추가하면 됩니다.
+ * 계좌번호 등 개인 정보가 보이는 원본은 올리지 말고 가림본만 사용하세요.
+ */
+export interface WorkGroup {
+  key: string;
+  title: string;
+  desc: string;
+  shape: 'sign' | 'poster' | 'banner';
+  items: Photo[];
+}
+
+const lab = (file: string, caption: string, alt: string): Photo => ({
+  src: `images/lab/${file}.webp`,
+  alt,
+  caption,
+  category: 'lab',
+  ratio: 'tall',
+});
+
+export const LAB_WORKS: WorkGroup[] = [
+  {
+    key: 'sign',
+    title: '안내판 · 가격표',
+    desc: '현장에서 한눈에 읽히는 체험부스 안내물',
+    shape: 'sign',
+    items: [
+      lab('sign-price', '체험 가격 안내', '페이스페인팅과 타투스티커 가격을 안내하는 크리스마스 가격표'),
+      lab('sign-qfair', '체험부스 이용 안내 (Q-Fair)', 'QR 대기번호 등록부터 호출까지 4단계를 안내하는 이용 안내판'),
+      lab('sign-design', '체험 디자인 안내', '크리스마스 페이스페인팅과 타투스티커 도안을 모은 디자인 안내판'),
+    ],
+  },
+  {
+    key: 'poster',
+    title: '포스터',
+    desc: '시즌 체험 프로그램 홍보 포스터',
+    shape: 'poster',
+    items: [
+      lab('poster-christmas-stamp', '크리스마스 도장 만들기', '산타·트리·진저브레드 피규어 도장과 만드는 순서를 담은 크리스마스 포스터'),
+      lab('poster-christmas-mystamp', '크리스마스 나만의 도장 만들기', '아이 캐릭터와 피규어 도장으로 꾸민 크리스마스 체험 포스터'),
+      lab('poster-halloween-stamp', '할로윈 도장 만들기', '유령 피규어 도장과 만드는 순서를 담은 할로윈 포스터'),
+    ],
+  },
+  {
+    key: 'banner',
+    title: 'X배너',
+    desc: '부스 앞에 세우는 세로형 배너',
+    shape: 'banner',
+    items: [
+      lab('xbanner-stamp', '나만의 도장 만들기 배너', '크리스마스 나만의 도장 만들기 세로형 X배너'),
+      lab('xbanner-mimipop', '미미팝 페이스페인팅 배너', '미미팝 페이스페인팅 세로형 X배너'),
+    ],
+  },
+];
