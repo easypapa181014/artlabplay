@@ -16,7 +16,7 @@ export interface ScheduleItem {
   status: 'upcoming' | 'done';
 }
 
-export const SCHEDULE_TITLE = '다가오는 일정 (2026년 12월)';
+export const SCHEDULE_TITLE = '행사 일정 (2026년 12월)';
 
 export const SCHEDULE: ScheduleItem[] = [
   {
@@ -25,7 +25,7 @@ export const SCHEDULE: ScheduleItem[] = [
     category: 'play',
     place: '서연이화 어린이집',
     title: '크리스마스 마술공연',
-    status: 'upcoming',
+    status: 'done',
   },
   {
     date: '12.24',
@@ -33,7 +33,7 @@ export const SCHEDULE: ScheduleItem[] = [
     category: 'play',
     place: '약사 병설유치원',
     title: '크리스마스 마술공연',
-    status: 'upcoming',
+    status: 'done',
   },
   {
     date: '12.24 ~ 12.27',

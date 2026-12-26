@@ -138,7 +138,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .contact-desc { margin-top: 14px; font-size: 17px; color: var(--sub); }
 .mail-box { background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 10px 30px rgba(30, 36, 48, .07); }
 .mail-label { display: block; font-size: 14px; font-weight: 700; color: var(--sub); }
-.mail-addr { display: block; margin-top: 6px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 800; letter-spacing: -0.01em; word-break: break-all; text-align: left; }
+.mail-addr { display: block; min-height: 44px; margin-top: 2px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 800; letter-spacing: -0.01em; word-break: break-all; text-align: left; }
 .mail-addr:hover { color: var(--lab); }
 .mail-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
 .toast { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -264,7 +264,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   .pc-only { display: none; }
   .brand img { height: 32px; }
   .nav { gap: 0; }
-  .nav a { padding: 6px 7px; font-size: 13.5px; }
+  .header-in { gap: 8px; }
+  .brand { display: flex; align-items: center; min-height: 44px; }
+  .nav a { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 6px 7px; font-size: 13.5px; }
   .hero-in { padding: 44px 18px 36px; }
   .eyebrow { font-size: 12px; margin-bottom: 12px; }
   .hero h1 { font-size: 30px; }
@@ -310,7 +312,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 380px) {
-  .nav a { padding: 6px 5px; font-size: 12.5px; }
+  .nav a { padding: 6px 4px; font-size: 13px; }
   .brand img { height: 28px; }
 }
 
